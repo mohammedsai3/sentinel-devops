@@ -1,0 +1,178 @@
+================================================================================
+           GUIDE DU RESPONSABLE QA & TESTS - SENTINEL DEVOPS
+================================================================================
+
+Ce document contient l'intégralité des instructions, commandes Git, outils et 
+exemples de code pour permettre au Responsable Tests & QA de récupérer le 
+projet depuis GitHub, de le lancer, d'exécuter et d'écrire des tests, et de 
+soumettre ses contributions sans impacter la branche principale (main).
+
+--------------------------------------------------------------------------------
+1. WORKFLOW GIT : RÉCUPÉRER LE PROJET SANS TOUCHER À MAIN
+--------------------------------------------------------------------------------
+
+Pour préserver le code source original et respecter les bonnes pratiques 
+DevSecOps, tu ne dois JAMAIS pousser directement sur "main". Tu vas travailler 
+sur une branche isolée et ouvrir une Pull Request (PR).
+
+Étape 1 : Cloner le dépôt GitHub
+   git clone https://github.com/mohammedsai3/sentinel-devops.git
+   cd sentinel-devops
+
+Étape 2 : Créer ta branche de test dédiée
+   git checkout -b qa/validation-tests-cockpit
+
+Étape 3 : Vérifier que tu es bien sur ta branche
+   git status
+   (Tu dois voir : "On branch qa/validation-tests-cockpit")
+
+
+--------------------------------------------------------------------------------
+2. INSTALLATION & LANCEMENT DE L'ENVIRONNEMENT
+--------------------------------------------------------------------------------
+
+Prérequis :
+- Node.js (v18 ou supérieur) : vérifier avec "node -v"
+- npm : vérifier avec "npm -v"
+
+Étape 1 : Installer les dépendances
+   npm install
+
+Étape 2 : Configurer les variables d'environnement locales
+   # Sur Windows PowerShell :
+   Copy-Item .env.example .env
+
+   # Sur Linux / macOS / Git Bash :
+   cp .env.example .env
+
+   Ouvre le fichier .env et ajoute ta clé API Groq (gratuite sur https://console.groq.com) :
+   GROQ_API_KEY=gsk_votre_cle_groq_ici
+   VITE_GROQ_API_KEY=gsk_votre_cle_groq_ici
+   PORT=5000
+
+Étape 3 : Démarrer l'application (ouvrir 2 terminaux)
+
+   Terminal 1 : Serveur Backend API & Persistance
+   node server/index.js
+   (Le serveur démarre sur http://localhost:5000)
+
+   Terminal 2 : Frontend Vite / React
+   npm run dev
+   (L'application web est accessible sur http://localhost:5173)
+
+
+--------------------------------------------------------------------------------
+3. RÔLE QA DANS SENTINEL : COMMENT UTILISER LA PLATEFORME
+--------------------------------------------------------------------------------
+
+Dans l'interface web (http://localhost:5173) :
+
+1. Changer de Rôle :
+   Dans le menu en haut à droite, sélectionne "Aymane (QA)" ou clique sur 
+   l'onglet "Cockpit QA".
+
+2. Tester le Projet Importé :
+   Clique sur "Exécuter la Suite Complète (Playwright / Jest)".
+   Le backend analyse les fichiers réels du projet actif (ex: AbsenceManagementCore) 
+   et exécute dynamiquement une batterie de tests : typage, contrats d'interface, 
+   concurrence et gestion des erreurs.
+   Les résultats s'affichent avec la durée (en ms), les assertions et le statut.
+
+3. Inspecter les Logs du Terminal :
+   Clique sur "Afficher Logs Terminal" pour examiner les logs bruts d'exécution.
+
+4. Chaos Engineering (Résilience SRE) :
+   Dans la section "Chaos Engineering", clique sur "Injecter panne" 
+   (ex: fuite de mémoire Heap V8, perte de paquets Redis).
+   Cela crée automatiquement un VRAI incident SRE dans la War Room avec 
+   un pré-diagnostic d'IA automatique.
+
+5. Génération de Rapports Officiels :
+   Dans l'onglet "Rapports Comex", clique sur "Génération PDF" pour exporter 
+   un vrai fichier PDF complet stylisé (avec ratios MTTR, ROI et graphiques).
+
+
+--------------------------------------------------------------------------------
+4. OUTILS ET FRAMEWORKS DE TEST RECOMMANDÉS
+--------------------------------------------------------------------------------
+
+- Jest / Vitest (JavaScript / TypeScript) :
+  Tests unitaires et d'intégration pour tester les contrôleurs, services et fonctions.
+
+- Playwright (TypeScript / Python) :
+  Tests End-to-End (E2E) pour simuler la navigation utilisateur réelle dans Chrome/Firefox.
+
+- K6 (JavaScript) :
+  Tests de charge pour éprouver la résistance du backend à 10 000 req/sec.
+
+- Chaos Mesh :
+  Tests de résilience pour simuler des coupures de pods ou de base de données.
+
+- Supertest / cURL :
+  Validation automatisée des réponses d'API REST (codes HTTP, JSON, payloads).
+
+
+--------------------------------------------------------------------------------
+5. EXEMPLES DE CODE POUR LE TESTEUR
+--------------------------------------------------------------------------------
+
+A. Exemple de test d'API REST (tests/api.test.js) :
+--------------------------------------------------
+const BASE_URL = 'http://localhost:5000';
+
+test('Vérification Santé API et BDD', async () => {
+  const res = await fetch(`${BASE_URL}/api/health`);
+  const data = await res.json();
+  if (res.status !== 200) throw new Error('API non saine');
+  console.log('Santé confirmée:', data.status);
+});
+
+test('Exécution dynamique des tests QA sur fichiers réels', async () => {
+  const res = await fetch(`${BASE_URL}/api/qa/run-project-tests`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      projectName: 'AbsenceManagementCore',
+      suiteName: 'Jest Unit Suite',
+      files: [{ name: 'AbsenceService.ts', path: 'src/services/AbsenceService.ts' }]
+    })
+  });
+  const data = await res.json();
+  if (!Array.isArray(data.testCases)) throw new Error('Tests non exécutés');
+  console.log(`Succès: ${data.passedCount} tests passés en ${data.durationMs}ms`);
+});
+
+
+B. Lancer la suite de test complète intégrée :
+---------------------------------------------
+node server/test-all.js
+(Exécute les 14 tests de validation du backend, des rôles et de la base de données)
+
+
+--------------------------------------------------------------------------------
+6. COMMENT ENREGISTRER ET POUSSER SES REMARQUES SUR GITHUB
+--------------------------------------------------------------------------------
+
+Une fois tes tests rédigés ou tes remarques documentées :
+
+1. Vérifier l'état de tes fichiers :
+   git status
+
+2. Ajouter tes modifications :
+   git add .
+
+3. Enregistrer un commit explicite :
+   git commit -m "qa: ajout de la suite de tests Playwright et validation contrats"
+
+4. Pousser ta branche sur GitHub :
+   git push -u origin qa/validation-tests-cockpit
+
+5. Ouvrir la Pull Request (PR) :
+   - Rends-toi sur https://github.com/mohammedsai3/sentinel-devops
+   - Clique sur "Compare & pull request" sur ta branche
+   - Indique tes remarques : résultats des tests, bugs détectés, pistes d'amélioration
+   - Clique sur "Create pull request"
+
+Mohammed pourra ainsi relire tes ajouts, tester tes scripts, et fusionner 
+tes tests dans la branche principale en toute sécurité !
+================================================================================
