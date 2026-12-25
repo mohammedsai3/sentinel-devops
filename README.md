@@ -39,7 +39,6 @@ cp .env.example .env
 Renseignez votre clé d'API Groq (gratuite sur [console.groq.com](https://console.groq.com)) :
 ```env
 GROQ_API_KEY=gsk_votre_cle_ici
-VITE_GROQ_API_KEY=gsk_votre_cle_ici
 PORT=5000
 ```
 

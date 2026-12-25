@@ -1,14 +1,10 @@
 /**
  * Sentinel DevOps - Groq AI Client
- * Dual-mode AI service:
- * 1. Primary: Calls Sentinel Backend Server (/api/groq/...)
- * 2. Fallback: Direct browser Groq LPU API if backend is offline
+ * Appelle uniquement le backend Sentinel (/api/groq/...).
+ * La clé Groq reste côté serveur (variable GROQ_API_KEY) et n'est jamais
+ * exposée dans le navigateur.
  */
 
-const GROQ_API_KEY =
-  (import.meta as any).env?.VITE_GROQ_API_KEY || '';
-
-const GROQ_DIRECT_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const BACKEND_URL = (import.meta as any).env?.VITE_API_URL || '';
 
 export interface RCAResult {
@@ -55,47 +51,15 @@ export interface TriageResult {
 }
 
 /**
- * Direct client-side Groq call (Fallback mode)
+ * Appel direct depuis le navigateur : désactivé pour ne pas exposer la clé Groq.
+ * Toutes les requêtes IA passent par le backend.
  */
-async function callDirectGroq(messages: any[], model = 'openai/gpt-oss-20b', temperature = 0.2) {
-  const models = [model, 'qwen/qwen3.8-27b', 'openai/gpt-oss-120b'];
-  let lastErr: any = null;
-
-  for (const m of models) {
-    try {
-      const startTime = performance.now();
-      const res = await fetch(GROQ_DIRECT_URL, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${GROQ_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: m,
-          messages,
-          temperature,
-          max_tokens: 1100,
-        }),
-      });
-
-      if (!res.ok) {
-        throw new Error(`Groq HTTP ${res.status}: ${await res.text()}`);
-      }
-
-      const data = await res.json();
-      const latencyMs = Math.round(performance.now() - startTime);
-
-      return {
-        content: data.choices?.[0]?.message?.content || '',
-        model: m,
-        latencyMs,
-      };
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-
-  throw lastErr || new Error('Direct Groq call failed');
+async function callDirectGroq(
+  _messages: any[],
+  _model = 'openai/gpt-oss-20b',
+  _temperature = 0.2
+): Promise<{ content: string; model: string; latencyMs: number }> {
+  throw new Error('Appel IA direct depuis le navigateur désactivé. Vérifiez que le backend est lancé.');
 }
 
 export const groqAI = {
