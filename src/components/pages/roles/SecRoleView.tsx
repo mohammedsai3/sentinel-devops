@@ -119,15 +119,19 @@ export const SecRoleView: React.FC<SecRoleViewProps> = ({
     }, 1300);
   };
 
-  const handleBlockIp = (e: React.FormEvent) => {
+      const handleBlockIp = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ipToBlock.trim()) return;
     const target = ipToBlock.trim();
-    setBlockedIps((prev) => [target, ...prev]);
-    triggerToast(`IP ${target} bloquée sur le WAF Cloudflare avec règle DROP`, 'warning');
-    addAuditLog(`Blocage WAF de l’adresse IP malveillante : ${target}`, 'security', 'warning');
-    api.security.blockWafIp(target).catch(() => {});
-    setIpToBlock('');
+    if (!target) return;
+    try {
+      await api.security.blockWafIp(target);
+      setBlockedIps((prev) => [target, ...prev]);
+      triggerToast(`IP ${target} bloquée sur le WAF Cloudflare avec règle DROP`, 'warning');
+      addAuditLog(`Blocage WAF de l’adresse IP malveillante : ${target}`, 'security', 'warning');
+      setIpToBlock('');
+    } catch (err: any) {
+      triggerToast(err?.message || 'Adresse IP invalide', 'warning');
+    }
   };
 
   return (

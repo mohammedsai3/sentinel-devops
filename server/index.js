@@ -1,4 +1,5 @@
 import express from 'express';
+import net from 'node:net';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { db } from './database.js';
@@ -477,8 +478,11 @@ app.post('/api/security/vault/rotate', (req, res) => {
 app.post('/api/security/waf/block', (req, res) => {
   const { ip } = req.body;
   if (!ip) return res.status(400).json({ error: 'Adresse IP requise' });
+  if (typeof ip !== 'string' || net.isIP(ip.trim()) === 0) {
+    return res.status(400).json({ error: 'Adresse IP invalide (IPv4 ou IPv6 attendue)' });
+  }
 
-  const list = db.blockWafIp(ip);
+  const list = db.blockWafIp(ip.trim());
   db.addAuditLog({
     actor: 'Pare-feu WAF',
     role: 'SECOPS',

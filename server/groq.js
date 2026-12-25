@@ -491,9 +491,11 @@ export async function auditCompliance({ standard = 'SOC2', domain = 'Chiffrement
       { role: 'user', content: userPrompt }
     ],
     temperature: 0.2,
-    max_tokens: 950
+    max_tokens: 3000
   });
-
+    if (!res.content || !res.content.trim()) {
+    throw new Error('Le modèle a renvoyé un rapport vide');
+  }
   return {
     auditReport: res.content,
     standard,
