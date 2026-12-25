@@ -8,5 +8,7 @@ dist-ssr
 .system_generated
 .brain
 server/pgdata
+server/data/db.json
+tsconfig.tsbuildinfo
 server/pg.log
 *.log
