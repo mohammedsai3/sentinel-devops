@@ -1,0 +1,11 @@
+﻿
+[PRE-CHECK] /api/health = ok (148ms), incidents avant = 12
+[CHAOS OK] memory_leak -> incident #436 (P1, investigating) visible War Room = true
+[RECOVERY OK] #436 -> resolved, /api/health = ok (2ms)
+[CHAOS OK] network_latency -> incident #319 (P1, investigating) visible War Room = true
+[RECOVERY OK] #319 -> resolved, /api/health = ok (2ms)
+[CHAOS OK] redis_packet_loss -> incident #414 (P1, investigating) visible War Room = true
+[RECOVERY OK] #414 -> resolved, /api/health = ok (2ms)
+[FINAL] incidents après = 15, logs audit Chaos = 9
+Résultat global : PASS
+Résultats enregistrés : C:\Users\DELL\.gemini\antigravity\brain\a30ad6e6-22a0-4088-a552-c9121df22e17\sentinel-devops\tests\mourad\results\resilience-results.json

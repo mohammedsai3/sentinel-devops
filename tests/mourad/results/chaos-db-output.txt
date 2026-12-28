@@ -1,0 +1,12 @@
+﻿
+[ENDPOINTS OK] /api/health, /api/database/status, /api/qa/stats, /api/incidents -> HTTP 200
+[DB] engine=PostgreSQL, PostgreSQL=true, localJson.active=true
+[CHAOS OK] memory_leak -> #872 (P1, investigating) visible War Room = true
+[RECOVERY OK] #872 -> resolved, /api/health = ok (3ms)
+[CHAOS OK] network_latency -> #167 (P1, investigating) visible War Room = true
+[RECOVERY OK] #167 -> resolved, /api/health = ok (3ms)
+[CHAOS OK] redis_packet_loss -> #530 (P1, investigating) visible War Room = true
+[RECOVERY OK] #530 -> resolved, /api/health = ok (3ms)
+[FINAL] incidents après = 17, logs audit Chaos = 11, health = ok
+RESULTAT GLOBAL : PASS
+Enregistre : C:\Users\DELL\.gemini\antigravity\brain\a30ad6e6-22a0-4088-a552-c9121df22e17\sentinel-devops\tests\mourad\results\chaos-db-results.json

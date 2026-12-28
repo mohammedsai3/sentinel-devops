@@ -1,0 +1,302 @@
+{
+  "executedAt": "2026-12-26T13:25:45.364Z",
+  "target": "http://127.0.0.1:5000",
+  "overall": "PASS",
+  "checks": [
+    {
+      "route": "/api/health",
+      "status": 200,
+      "latencyMs": 102,
+      "data": {
+        "status": "ok",
+        "version": "2.8.0",
+        "service": "Sentinel DevOps Backend Engine (Persistent)",
+        "groqConfigured": true,
+        "availableModels": [
+          "openai/gpt-oss-20b",
+          "qwen/qwen3.8-27b",
+          "openai/gpt-oss-120b"
+        ],
+        "uptimeSeconds": 32,
+        "databaseStats": {
+          "usersCount": 8,
+          "incidentsCount": 12,
+          "auditLogsCount": 132,
+          "postMortemsCount": 6
+        },
+        "timestamp": "2026-12-26T13:25:45.221Z"
+      },
+      "ok": true,
+      "version": "2.8.0"
+    },
+    {
+      "route": "/api/database/status",
+      "status": 200,
+      "latencyMs": 96,
+      "data": {
+        "engine": "PostgreSQL",
+        "postgresql": {
+          "connected": true,
+          "host": "127.0.0.1",
+          "port": 5432,
+          "database": "sentinel_db",
+          "user": "postgres",
+          "version": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+          "error": null
+        },
+        "localJson": {
+          "active": true,
+          "users": 8,
+          "incidents": 12,
+          "auditLogs": 132
+        }
+      },
+      "ok": true,
+      "engine": "PostgreSQL",
+      "postgresqlConnected": true
+    },
+    {
+      "route": "/api/qa/stats",
+      "status": 200,
+      "latencyMs": 6,
+      "data": {
+        "lastRunId": "qa-run-0911",
+        "passed": 146,
+        "failed": 0,
+        "flaky": 1,
+        "durationSeconds": 46.2,
+        "coverage": 89.4,
+        "suites": [
+          {
+            "name": "Auth & JWT Flow (Playwright)",
+            "status": "passed",
+            "tests": 34,
+            "duration": "12s"
+          },
+          {
+            "name": "Checkout & 3D Secure (Cypress)",
+            "status": "passed",
+            "tests": 48,
+            "duration": "19s"
+          },
+          {
+            "name": "Redis Connection Pool Stress (K6)",
+            "status": "passed",
+            "tests": 20,
+            "duration": "8s"
+          },
+          {
+            "name": "Chaos Pod Eviction (ChaosMesh)",
+            "status": "passed",
+            "tests": 12,
+            "duration": "7.2s"
+          }
+        ]
+      },
+      "ok": true,
+      "keys": [
+        "lastRunId",
+        "passed",
+        "failed",
+        "flaky",
+        "durationSeconds",
+        "coverage",
+        "suites"
+      ]
+    },
+    {
+      "route": "/api/incidents",
+      "status": 200,
+      "latencyMs": 5,
+      "data": [
+        {
+          "id": "#692",
+          "status": "investigating",
+          "rcaReady": true,
+          "team": "Qualité Logicielle & Chaos",
+          "slaMinutesRemaining": 15,
+          "reportedAt": "17:44 UTC",
+          "title": "[Chaos Engineering] Injection de panne : memory_leak (AbsenceManagementCore)",
+          "service": "absencemanagementcore",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P1",
+          "assignee": "Aymane (Lead QA)",
+          "rcaSummary": "Panne synthétique Chaos injectée pour valider la redondance et les circuits-breakers. Description : Saturation Heap V8 sur AbsenceService",
+          "description": "Injection planifiée : Saturation Heap V8 sur AbsenceService. Vérification automatique de bascule (failover) en cours.",
+          "category": "Chaos & Résilience"
+        },
+        {
+          "id": "#958",
+          "status": "resolved",
+          "rcaReady": false,
+          "team": "Core Backend",
+          "slaMinutesRemaining": 60,
+          "reportedAt": "17:44 UTC",
+          "title": "Crash passerelle de paiement Stripe v3 (Test E2E)",
+          "service": "stripe-gateway",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P1",
+          "category": "Paiements",
+          "description": "Test dynamique de création de panne.",
+          "assignee": "Alexandre QA"
+        },
+        {
+          "id": "#676",
+          "status": "investigating",
+          "rcaReady": true,
+          "team": "Qualité Logicielle & Chaos",
+          "slaMinutesRemaining": 15,
+          "reportedAt": "17:43 UTC",
+          "title": "[Chaos Engineering] Injection de panne : memory_leak (AbsenceManagementCore)",
+          "service": "absencemanagementcore",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P1",
+          "assignee": "Aymane (Lead QA)",
+          "rcaSummary": "Panne synthétique Chaos injectée pour valider la redondance et les circuits-breakers. Description : Saturation Heap V8 sur AbsenceService",
+          "description": "Injection planifiée : Saturation Heap V8 sur AbsenceService. Vérification automatique de bascule (failover) en cours.",
+          "category": "Chaos & Résilience"
+        },
+        {
+          "id": "#562",
+          "status": "resolved",
+          "rcaReady": false,
+          "team": "Core Backend",
+          "slaMinutesRemaining": 60,
+          "reportedAt": "17:43 UTC",
+          "title": "Crash passerelle de paiement Stripe v3 (Test E2E)",
+          "service": "stripe-gateway",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P1",
+          "category": "Paiements",
+          "description": "Test dynamique de création de panne.",
+          "assignee": "Alexandre QA"
+        },
+        {
+          "id": "#379",
+          "status": "open",
+          "rcaReady": false,
+          "team": "Core Backend",
+          "slaMinutesRemaining": 60,
+          "reportedAt": "17:10 UTC",
+          "author": "Vous (Ingénieur de garde)",
+          "role": "DevOps / SRE",
+          "avatarColor": "bg-blue-500/20 text-blue-300",
+          "content": "hi"
+        },
+        {
+          "id": "#617",
+          "status": "open",
+          "rcaReady": true,
+          "team": "Développeur Core",
+          "slaMinutesRemaining": 15,
+          "reportedAt": "16:07 UTC",
+          "title": "[Audit Projet] Test vide sans assertions",
+          "service": "absencemanagementapplicationtests",
+          "cluster": "external-audit",
+          "priority": "P1",
+          "assignee": "Mohammed",
+          "rcaSummary": "Diagnostic automatique Groq LPU pour [Audit Projet] Test vide sans assertions",
+          "description": "Le test ne vérifie aucune condition, il ne détecte donc pas les erreurs de démarrage de l'application.",
+          "category": "Audit & Vulnérabilité"
+        },
+        {
+          "id": "#116",
+          "status": "resolved",
+          "rcaReady": false,
+          "reportedAt": "21:58 UTC",
+          "title": "Crash passerelle de paiement Stripe v3 (Test E2E)",
+          "service": "stripe-gateway",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P1",
+          "team": "Escouade Paiement",
+          "slaMinutesRemaining": 0,
+          "category": "Paiements",
+          "description": "Test dynamique de création de panne.",
+          "assignee": "Alexandre QA"
+        },
+        {
+          "id": "#892",
+          "title": "Dépassement du pool de connexions Redis (Cluster Saturn EU-West)",
+          "service": "saturn-redis",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P1",
+          "status": "investigating",
+          "team": "Core Backend",
+          "assignee": "Mohammed (Lead Dev)",
+          "slaMinutesRemaining": 14,
+          "reportedAt": "14:10 UTC",
+          "rcaReady": true,
+          "rcaSummary": "Fuite de sockets non libérés dans CartService.reserveItems suite au commit 419b.",
+          "description": "Saturation critique de 200 handles de connexion. Blocage des paniers d’achat utilisateurs.",
+          "category": "Base de données"
+        },
+        {
+          "id": "#891",
+          "title": "Latence anormale sur Ingress Gateway API (timeouts 504 aléatoires)",
+          "service": "traefik-gw",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P1",
+          "status": "investigating",
+          "team": "Infrastructure",
+          "assignee": "Mourad (Admin SRE)",
+          "slaMinutesRemaining": 38,
+          "reportedAt": "13:50 UTC",
+          "rcaReady": true,
+          "rcaSummary": "Saturation des buffers eBPF suite à un pic de requêtes non throttlées.",
+          "description": "Timeouts de requêtes amont sur le checkout /v1/session.",
+          "category": "Réseau & API"
+        },
+        {
+          "id": "#889",
+          "title": "Échec de rotation automatique des certificats Vault OAuth2",
+          "service": "vault-oauth2",
+          "cluster": "security-core",
+          "priority": "P2",
+          "status": "open",
+          "team": "SecOps",
+          "assignee": "Tasnim (Lead Sécurité)",
+          "slaMinutesRemaining": 120,
+          "reportedAt": "11:15 UTC",
+          "rcaReady": true,
+          "rcaSummary": "Règle WAF trop agressive bloquant le webhook ACME Let’s Encrypt.",
+          "description": "Expiration imminente du certificat wildcard *.corp.sentinel dans 6h.",
+          "category": "Sécurité & Certificats"
+        },
+        {
+          "id": "#884",
+          "title": "Pic de mémoire non réclamée sur Worker Node pool-c (OOMKilled)",
+          "service": "payment-worker",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P2",
+          "status": "investigating",
+          "team": "Escouade Paiement",
+          "assignee": "Mohammed (Lead Dev)",
+          "slaMinutesRemaining": 45,
+          "reportedAt": "09:30 UTC",
+          "rcaReady": true,
+          "rcaSummary": "Fuite de buffers Node.js lors du traitement des webhooks Stripe concurrents.",
+          "description": "Redémarrage intempestif de 4 pods payment-worker en boucle.",
+          "category": "Infrastructure"
+        },
+        {
+          "id": "#880",
+          "title": "Erreur 500 sur le checkout web lors du décodage Apple Pay",
+          "service": "checkout-api",
+          "cluster": "k8s-prod-eu1",
+          "priority": "P3",
+          "status": "resolved",
+          "team": "Frontend Web",
+          "assignee": "Sarah Benali (Dev)",
+          "slaMinutesRemaining": 0,
+          "reportedAt": "Hier 18:20 UTC",
+          "rcaReady": true,
+          "rcaSummary": "Incompatibilité de schéma Zod lors de la validation du token biométrique.",
+          "description": "Rejets sporadiques des paiements Safari iOS 18.",
+          "category": "Paiements"
+        }
+      ],
+      "ok": true,
+      "incidentsCount": 12
+    }
+  ]
+}

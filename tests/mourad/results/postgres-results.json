@@ -1,0 +1,61 @@
+{
+  "executedAt": "2026-12-26T13:29:16.302Z",
+  "config": {
+    "host": "127.0.0.1",
+    "port": 5432,
+    "user": "postgres",
+    "database": "sentinel_db",
+    "passwordMasked": true
+  },
+  "connection": {
+    "status": "PASS",
+    "connectMs": 70,
+    "version": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "currentDatabase": "sentinel_db",
+    "currentUser": "postgres"
+  },
+  "tables": {
+    "status": "PASS",
+    "expectedCount": 9,
+    "foundCount": 9,
+    "found": [
+      "sentinel_audit_logs",
+      "sentinel_incidents",
+      "sentinel_postmortems",
+      "sentinel_projects",
+      "sentinel_qa_runs",
+      "sentinel_roles",
+      "sentinel_security_scans",
+      "sentinel_ticket_messages",
+      "sentinel_users"
+    ],
+    "missing": []
+  },
+  "fallback": {
+    "status": "PASS",
+    "apiHttpStatus": 200,
+    "engineReported": "PostgreSQL",
+    "postgresqlConnected": true,
+    "postgresqlError": null,
+    "localJsonActive": true,
+    "localJsonCounts": {
+      "active": true,
+      "users": 8,
+      "incidents": 12,
+      "auditLogs": 132
+    },
+    "dbJsonFileValid": true,
+    "dbJsonKeys": [
+      "users",
+      "roles",
+      "incidents",
+      "ticket_messages",
+      "post_mortems",
+      "audit_logs",
+      "security_vault",
+      "qa_tests",
+      "telemetry"
+    ]
+  },
+  "overall": "PASS"
+}
