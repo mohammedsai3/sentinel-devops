@@ -1,0 +1,73 @@
+{
+  "executedAt": "2026-12-23T16:45:40.748Z",
+  "target": "http://127.0.0.1:5000",
+  "environment": "local isolé (clone local, backend Express sur port 5000)",
+  "preCheck": {
+    "health": {
+      "status": 200,
+      "statusText": "ok",
+      "latencyMs": 148
+    },
+    "incidentsCountBefore": 12
+  },
+  "scenarios": [
+    {
+      "type": "memory_leak",
+      "description": "Simulation saturation Heap V8 (isolé local)",
+      "projectName": "AbsenceCore",
+      "injectLatencyMs": 219,
+      "incidentId": "#436",
+      "incidentTitle": "[Chaos Engineering] Injection de panne : memory_leak (AbsenceCore)",
+      "priority": "P1",
+      "statusAfterInjection": "investigating",
+      "visibleInWarRoom": true,
+      "warRoomMessagesStatus": 200,
+      "warRoomMessagesCount": 0,
+      "recoveryStatus": "resolved",
+      "recoveryLatencyMs": 10,
+      "healthAfterRecovery": "ok (2ms)"
+    },
+    {
+      "type": "network_latency",
+      "description": "Simulation latence réseau inter-services +350ms (isolé local)",
+      "projectName": "Sentinel-Gateway",
+      "injectLatencyMs": 13,
+      "incidentId": "#319",
+      "incidentTitle": "[Chaos Engineering] Injection de panne : network_latency (Sentinel-Gateway)",
+      "priority": "P1",
+      "statusAfterInjection": "investigating",
+      "visibleInWarRoom": true,
+      "warRoomMessagesStatus": 200,
+      "warRoomMessagesCount": 0,
+      "recoveryStatus": "resolved",
+      "recoveryLatencyMs": 8,
+      "healthAfterRecovery": "ok (2ms)"
+    },
+    {
+      "type": "redis_packet_loss",
+      "description": "Simulation perte de paquets cache 15% (isolé local)",
+      "projectName": "Sentinel-Cache",
+      "injectLatencyMs": 10,
+      "incidentId": "#414",
+      "incidentTitle": "[Chaos Engineering] Injection de panne : redis_packet_loss (Sentinel-Cache)",
+      "priority": "P1",
+      "statusAfterInjection": "investigating",
+      "visibleInWarRoom": true,
+      "warRoomMessagesStatus": 200,
+      "warRoomMessagesCount": 0,
+      "recoveryStatus": "resolved",
+      "recoveryLatencyMs": 8,
+      "healthAfterRecovery": "ok (2ms)"
+    }
+  ],
+  "recovery": null,
+  "postCheck": {
+    "health": {
+      "status": 200,
+      "statusText": "ok"
+    },
+    "incidentsCountAfter": 15,
+    "chaosAuditLogsCount": 9
+  },
+  "overall": "PASS"
+}

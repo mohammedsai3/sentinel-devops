@@ -1,0 +1,6 @@
+﻿
+Test connexion PostgreSQL : 127.0.0.1:5432/sentinel_db (utilisateur postgres)
+[OK] Connexion PostgreSQL (70ms) : PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+[TABLES] 9/9 tables sentinel_* trouvées
+[FALLBACK] PASS : moteur=PostgreSQL, localJson.active=true
+Résultats enregistrés : C:\Users\DELL\.gemini\antigravity\brain\a30ad6e6-22a0-4088-a552-c9121df22e17\sentinel-devops\tests\mourad\results\postgres-results.json

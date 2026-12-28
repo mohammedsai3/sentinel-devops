@@ -1,0 +1,103 @@
+{
+  "executedAt": "2026-12-26T13:30:14.278Z",
+  "target": "http://127.0.0.1:5000",
+  "environment": "local isolé (backend Express 127.0.0.1:5000, PostgreSQL local / fallback JSON)",
+  "endpoints": {
+    "health": {
+      "status": 200,
+      "statusText": "ok",
+      "version": "2.8.0",
+      "latencyMs": 72
+    },
+    "databaseStatus": {
+      "status": 200,
+      "engine": "PostgreSQL",
+      "postgresqlConnected": true,
+      "localJsonActive": true,
+      "latencyMs": 40
+    },
+    "qaStats": {
+      "status": 200,
+      "latencyMs": 34,
+      "keys": [
+        "lastRunId",
+        "passed",
+        "failed",
+        "flaky",
+        "durationSeconds",
+        "coverage",
+        "suites"
+      ]
+    },
+    "incidents": {
+      "status": 200,
+      "count": 14,
+      "latencyMs": 37
+    }
+  },
+  "preCheck": {
+    "health": {
+      "status": 200,
+      "statusText": "ok",
+      "version": "2.8.0",
+      "latencyMs": 72
+    },
+    "incidentsCountBefore": 14
+  },
+  "scenarios": [
+    {
+      "type": "memory_leak",
+      "description": "Simulation saturation Heap V8 (isolé local)",
+      "projectName": "AbsenceCore",
+      "injectLatencyMs": 26,
+      "incidentId": "#872",
+      "incidentTitle": "[Chaos Engineering] Injection de panne : memory_leak (AbsenceCore)",
+      "priority": "P1",
+      "statusAfterInjection": "investigating",
+      "visibleInWarRoom": true,
+      "warRoomMessagesStatus": 200,
+      "recoveryStatus": "resolved",
+      "recoveryLatencyMs": 13,
+      "healthAfterRecovery": "ok (3ms)"
+    },
+    {
+      "type": "network_latency",
+      "description": "Simulation latence réseau inter-services +350ms (isolé local)",
+      "projectName": "Sentinel-Gateway",
+      "injectLatencyMs": 12,
+      "incidentId": "#167",
+      "incidentTitle": "[Chaos Engineering] Injection de panne : network_latency (Sentinel-Gateway)",
+      "priority": "P1",
+      "statusAfterInjection": "investigating",
+      "visibleInWarRoom": true,
+      "warRoomMessagesStatus": 200,
+      "recoveryStatus": "resolved",
+      "recoveryLatencyMs": 11,
+      "healthAfterRecovery": "ok (3ms)"
+    },
+    {
+      "type": "redis_packet_loss",
+      "description": "Simulation perte de paquets cache 15% (isolé local)",
+      "projectName": "Sentinel-Cache",
+      "injectLatencyMs": 8,
+      "incidentId": "#530",
+      "incidentTitle": "[Chaos Engineering] Injection de panne : redis_packet_loss (Sentinel-Cache)",
+      "priority": "P1",
+      "statusAfterInjection": "investigating",
+      "visibleInWarRoom": true,
+      "warRoomMessagesStatus": 200,
+      "recoveryStatus": "resolved",
+      "recoveryLatencyMs": 12,
+      "healthAfterRecovery": "ok (3ms)"
+    }
+  ],
+  "postCheck": {
+    "health": {
+      "status": 200,
+      "statusText": "ok"
+    },
+    "incidentsCountAfter": 17,
+    "chaosAuditLogsCount": 11
+  },
+  "overall": "PASS"
+}

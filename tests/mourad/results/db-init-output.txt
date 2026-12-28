@@ -1,0 +1,15 @@
+﻿
+> sentinel-devops@1.0.0 db:init
+> node server/init-db.js
+
+====================================================
+🐘 Initialisation et Migration PostgreSQL Sentinel
+====================================================
+Tentative de connexion à postgres://postgres:****@127.0.0.1:5432/postgres...
+✓ Connecté au serveur PostgreSQL
+✓ Base de données 'sentinel_db' existe déjà.
+Initialisation des schémas dans 'sentinel_db'...
+✅ [PostgreSQL]: Tous les schémas et tables Sentinel initialisés avec succès.
+✓ 8 utilisateurs synchronisés.
+✓ Rôles RBAC synchronisés.
+Erreur seed données: null value in column "title" of relation "sentinel_incidents" violates not-null constraint

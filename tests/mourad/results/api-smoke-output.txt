@@ -1,0 +1,10 @@
+﻿
+=== CONTROLE DE SANTE API (local isole) ===
+Cible : http://127.0.0.1:5000
+[OK] GET /api/health -> HTTP 200, status=ok, 102ms
+[OK] GET /api/database/status -> HTTP 200, engine=PostgreSQL, localJson.active=true, 96ms
+         PostgreSQL : PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+[OK] GET /api/qa/stats -> HTTP 200, 6ms, champs={"lastRunId":"qa-run-0911","passed":146,"failed":0,"flaky":1,"durationSeconds":46.2,"coverage":89.4,"suites":[{"name":"Auth & JWT Flow (Playwright)","status":"passed","test
+[OK] GET /api/incidents -> HTTP 200, 5ms, incidents=12
+RESULTAT GLOBAL : PASS
+Enregistre : C:\Users\DELL\.gemini\antigravity\brain\a30ad6e6-22a0-4088-a552-c9121df22e17\sentinel-devops\tests\mourad\results\api-smoke-results.json
